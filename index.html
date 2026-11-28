@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080d1b">
+  <title>NEXORA — Connect Beyond Limits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="logo">N<span>X</span></div>
+      <h1>NEXORA</h1>
+      <p class="tagline">Connect Beyond Limits</p>
+
+      <div id="loginForm">
+        <h2>Welcome back</h2>
+        <input id="loginEmail" type="email" placeholder="Email address">
+        <input id="loginPassword" type="password" placeholder="Password">
+        <button id="loginBtn">Sign In</button>
+        <button id="forgotBtn" class="text-btn">Forgot password?</button>
+        <p>Don't have an account? <a href="#" id="showRegister">Create account</a></p>
+      </div>
+
+      <div id="registerForm" class="hidden">
+        <h2>Create account</h2>
+        <input id="registerName" type="text" placeholder="Full name">
+        <input id="registerUsername" type="text" placeholder="Username">
+        <input id="registerEmail" type="email" placeholder="Email address">
+        <input id="registerPassword" type="password" placeholder="Password (6+ characters)">
+        <button id="registerBtn">Create Account</button>
+        <p>Already have an account? <a href="#" id="showLogin">Sign in</a></p>
+      </div>
+    </div>
+  </section>
+
+  <main id="appScreen" class="hidden">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">N</span> NEXORA</div>
+      <div class="top-actions">
+        <button id="themeBtn" title="Change light or dark mode" aria-label="Change theme">☼</button>
+        <button id="logoutBtn" title="Sign out" aria-label="Sign out">↪</button>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <button class="nav-btn active" data-page="feedPage">
+        <span class="nav-icon">🏡</span><span>Home</span>
+      </button>
+
+      <button class="nav-btn create-nav" data-page="createPage">
+        <span class="nav-icon create-icon">＋</span><span>Create</span>
+      </button>
+
+      <button class="nav-btn" data-page="explorePage">
+        <span class="nav-icon">🔎</span><span>Search</span>
+      </button>
+
+      <button class="nav-btn" data-page="notificationsPage" aria-label="Inbox">
+        <svg class="nav-icon notification-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <path d="m3 7 9 6 9-6"></path>
+        </svg>
+        <span>Inbox</span>
+        <i id="notificationBadge" class="nav-badge hidden">0</i>
+      </button>
+
+      <button class="nav-btn" data-page="messagesPage">
+        <span class="nav-icon">💬</span><span>Messages</span>
+      </button>
+
+      <button class="nav-btn" data-page="profilePage">
+        <span class="nav-icon">👤</span><span>Profile</span>
+      </button>
+
+      <button class="nav-btn" data-page="settingsPage">
+        <span class="nav-icon">⚙️</span><span>Settings</span>
+      </button>
+    </nav>
+
+    <section id="feedPage" class="page">
+      <div class="page-heading">
+        <div>
+          <h2>Your Feed</h2>
+          <p>Discover what's happening</p>
+        </div>
+        <button class="primary-btn" data-go="createPage">＋ Create</button>
+      </div>
+      <div id="feedList"></div>
+    </section>
+
+    <section id="createPage" class="page hidden">
+      <h2>Create a post</h2>
+      <p class="muted">Share something with the NEXORA community.</p>
+
+      <div class="card composer">
+        <textarea id="postText" maxlength="3000" placeholder="What's happening?"></textarea>
+
+        <div class="upload-options">
+          <label for="photoInput" class="upload-button photo-button">
+            <span class="upload-icon">▧</span>
+            <strong>Select Photo</strong>
+            <small>Choose an image</small>
+          </label>
+
+          <label for="videoInput" class="upload-button video-button">
+            <span class="upload-icon">▶</span>
+            <strong>Select Video</strong>
+            <small>Choose a video</small>
+          </label>
+        </div>
+
+        <input id="photoInput" type="file" accept="image/*" hidden>
+        <input id="videoInput" type="file" accept="video/*" hidden>
+        <p id="mediaName" class="muted"></p>
+        <div id="mediaPreview"></div>
+        <button id="clearMediaBtn" class="secondary-btn hidden">Remove selected media</button>
+        <button id="publishBtn" class="primary-btn full-btn">Publish post</button>
+        <p class="muted small-note">Photo and video uploads require NEXORA media storage to be configured.</p>
+      </div>
+    </section>
+
+    <section id="explorePage" class="page hidden">
+      <h2>Search NEXORA</h2>
+      <div class="search-box">
+        <span>🔎</span>
+        <input id="searchInput" type="search" placeholder="Search by name or username">
+      </div>
+      <div id="searchResults"></div>
+    </section>
+
+    <section id="notificationsPage" class="page hidden">
+      <h2>Inbox</h2>
+      <div id="notificationsList"></div>
+    </section>
+
+    <section id="messagesPage" class="page hidden">
+      <h2>Messages</h2>
+      <div id="chatList"></div>
+
+      <div id="chatWindow" class="card hidden">
+        <div class="chat-heading">
+          <button id="backChats">←</button>
+          <strong id="chatName">Conversation</strong>
+        </div>
+        <div id="messageList" class="message-list"></div>
+        <div class="chat-compose">
+          <input id="messageInput" placeholder="Write a message...">
+          <button id="sendMessageBtn">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="profilePage" class="page hidden">
+      <h2>Your Profile</h2>
+
+      <div class="profile-card card">
+        <div id="profileAvatar" class="avatar large">N</div>
+
+        <label for="profilePhotoInput" class="profile-photo-button">
+          <span>📷</span> Change profile picture
+        </label>
+        <input id="profilePhotoInput" type="file" accept="image/*" hidden>
+        <p id="profilePhotoName" class="muted small-note"></p>
+        <div id="profilePhotoPreview" class="profile-photo-preview hidden"></div>
+        <button id="saveProfilePhotoBtn" class="secondary-btn hidden">Save profile picture</button>
+
+        <h2 id="profileName">User</h2>
+        <p id="profileUsername" class="muted">@username</p>
+        <p id="profileBio"></p>
+
+        <div class="profile-stats">
+          <span><strong id="postCount">0</strong> Posts</span>
+          <span><strong id="followerCount">0</strong> Followers</span>
+          <span><strong id="followingCount">0</strong> Following</span>
+        </div>
+
+        <input id="editName" placeholder="Your name" maxlength="60">
+        <input id="editUsername" placeholder="Username" maxlength="20">
+        <textarea id="editBio" placeholder="Write a short bio" maxlength="250"></textarea>
+        <button id="saveProfileBtn" class="primary-btn full-btn">Save Profile</button>
+      </div>
+
+      <h3>Your posts</h3>
+      <div id="myPosts"></div>
+    </section>
+
+    <section id="settingsPage" class="page hidden">
+      <div class="settings-heading">
+        <div>
+          <h2>Settings</h2>
+          <p class="muted">Personalise your NEXORA experience.</p>
+        </div>
+        <span class="settings-heading-icon">⚙️</span>
+      </div>
+
+      <div class="card appearance-card">
+        <div class="settings-section-title">
+          <span>🎨</span>
+          <div>
+            <h3>Appearance</h3>
+            <p class="muted small-note">Choose how NEXORA looks on your device.</p>
+          </div>
+        </div>
+
+        <label for="appearanceMode">Display mode</label>
+        <select id="appearanceMode">
+          <option value="dark">Dark mode</option>
+          <option value="light">Light mode</option>
+        </select>
+
+        <label for="accentTheme">NEXORA accent colour</label>
+        <select id="accentTheme">
+          <option value="purple">Purple</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="pink">Pink</option>
+          <option value="orange">Orange</option>
+          <option value="yellow">Yellow</option>
+          <option value="red">Red</option>
+          <option value="white">White</option>
+        </select>
+
+        <button id="saveAppearanceBtn" class="primary-btn full-btn">Save Appearance</button>
+        <p id="settingsStatus" class="muted small-note" aria-live="polite"></p>
+      </div>
+
+      <div class="card data-saver-card">
+        <div class="settings-section-title">
+          <span>📶</span>
+          <div>
+            <h3>Data Saver</h3>
+            <p class="muted small-note">Control video loading to help reduce mobile data usage.</p>
+          </div>
+        </div>
+
+        <div class="data-saver-setting">
+          <div>
+            <strong>Enable Data Saver</strong>
+            <p class="muted small-note">Reduce video loading and save mobile data.</p>
+          </div>
+
+          <label class="switch">
+            <input id="dataSaverToggle" type="checkbox">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card settings-account-card">
+        <div class="settings-section-title">
+          <span>🔐</span>
+          <div>
+            <h3>Account</h3>
+            <p class="muted small-note">Manage your NEXORA account session.</p>
+          </div>
+        </div>
+
+        <button id="settingsLogoutBtn" class="secondary-btn full-btn" type="button">
+          ↪ Sign out of NEXORA
+        </button>
+      </div>
+    </section>
+
+    <section id="personPage" class="page hidden">
+      <button id="backExplore" class="secondary-btn">← Back to Search</button>
+
+      <div class="profile-card card">
+        <div id="personAvatar" class="avatar large">N</div>
+        <h2 id="personName">User</h2>
+        <p id="personUsername" class="muted">@username</p>
+        <p id="personBio"></p>
+
+        <div class="profile-stats">
+          <span><strong id="personFollowers">0</strong> Followers</span>
+          <span><strong id="personFollowing">0</strong> Following</span>
+        </div>
+
+        <button id="followBtn" class="primary-btn full-btn">Follow</button>
+        <button id="personMessageBtn" class="secondary-btn full-btn">Message</button>
+      </div>
+
+      <h3>Posts</h3>
+      <div id="personPosts"></div>
+    </section>
+
+    <footer>© 2026 NEXORA · Connect Beyond Limits</footer>
+  </main>
+
+  <div id="commentsModal" class="comments-overlay hidden" aria-hidden="true">
+    <section class="comments-panel" role="dialog" aria-modal="true" aria-labelledby="commentsTitle">
+      <header class="comments-panel-header">
+        <div class="comments-panel-title">
+          <strong id="commentsTitle">Comments</strong>
+          <small id="commentsSubtitle">Join the conversation</small>
+        </div>
+        <button id="closeCommentsBtn" class="close-comments" aria-label="Close comments">×</button>
+      </header>
+
+      <div id="commentsList" class="comments-list">
+        <div class="comments-empty">
+          <span class="empty-icon">💬</span>
+          <strong>Loading comments...</strong>
+        </div>
+      </div>
+
+      <div class="comments-compose-wrap">
+        <div id="replyingBanner" class="replying-banner hidden">
+          <span id="replyingText">Replying to comment</span>
+          <button id="cancelReplyBtn" type="button">Cancel</button>
+        </div>
+
+        <form id="commentForm" class="comment-compose">
+          <textarea id="commentInput" maxlength="1500" rows="1" placeholder="Add a comment..." required></textarea>
+          <button id="sendCommentBtn" class="send-comment-btn" type="submit" aria-label="Send comment">➤</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
